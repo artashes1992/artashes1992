@@ -57,6 +57,17 @@ Several Claude Code sessions run around the clock on a dedicated laptop server. 
 - Reliability: recovery after reboots and limits, a lock file for coordination, hooks that save context.
 - Captchas, money and contracts go only through a human.
 
+## Trading
+
+### [binance-trend-bot](https://github.com/artashes1992/binance-trend-bot)
+
+A spot trading bot for Binance (BTC and ETH, SMA 20/200 on 4-hour candles), running on real money since October 2026.
+
+- Live, 4 Oct → 23 Dec 2026: −5.5%, while holding BTC lost 45.4%. On 8 Oct the stop orders on the exchange closed both positions between two hourly runs, and the bot has stayed in USDT since.
+- Backtest on data never used for any choice (2024 → Dec 2026): +176% with a −28% max drawdown. Holding BTC made +9% with −67%.
+- Its own ledger, so other funds on the account are never touched. On network errors an order is never sent twice. Idle cash goes to Simple Earn. A health check raises alerts.
+- Python, Binance REST API, pandas. 24 tests run on an in-memory exchange in CI.
+
 ## Web, mobile and integrations
 
 - [expim-analytics](https://github.com/artashes1992/expim-analytics) · [live](https://expim-analytics.vercel.app) — management analytics prototype for an Ozon / Wildberries seller (test task).
