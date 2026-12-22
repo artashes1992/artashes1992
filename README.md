@@ -31,6 +31,18 @@ A Telegram bot takes requests by text and voice and writes them to Google Sheets
   - request fields 124 of 124;
   - one invented value per 627 empty fields.
 
+### [mp-review-agent](https://github.com/artashes1992/mp-review-agent) · [live](https://mp-review-agent.vercel.app)
+
+An agent for Wildberries and Ozon sellers that answers customer reviews.
+
+- Gemini function calling: the model opens the product card and searches the shop policy (BM25) on its own, decides whether a manager is needed and drafts the reply.
+- Guardrails in code check every reply before it can be posted: no money promises, no contacts, no numbers missing from the review or the tool data. A failed check gets one retry, then the reply is blocked and goes to a manager.
+- WB and Ozon review API clients, tested on mocks; sync is a dry run by default.
+- Python, FastAPI, Docker, GitHub Actions.
+- Live run on 150 real reviews, labelled before the first run:
+  - all 51 reviews that need a manager were sent to one;
+  - 0 of 150 replies broke a check rule.
+
 ### Agent infrastructure on Claude Code (private)
 
 Several Claude Code sessions run around the clock on a dedicated laptop server. They monitor sites and work chats, do routine work in the browser and desktop apps, and write reports.
