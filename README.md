@@ -31,6 +31,7 @@ A Telegram bot takes requests by text and voice and writes them to Google Sheets
 - Gemini splits a message into fields. The bot asks up to two follow-up questions and shows a card to confirm.
 - A manager changes the status with buttons, and the client gets notifications.
 - If the model is down, the bot switches to a fallback model and still saves the request.
+- It can also run on your own model through an OpenAI-compatible API (Ollama, vLLM), text only. `qwen3.5:9b` on a laptop GPU: request type 88 of 95, request fields 119 of 124 on the same set.
 - TypeScript, Vercel Functions, zod, Google Sheets API.
 - Checked on 95 hand-labeled messages:
   - request type right in 93;
