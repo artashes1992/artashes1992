@@ -8,6 +8,12 @@ Remote, UTC+4 (MSK+1).
 
 ## AI projects
 
+<p>
+  <a href="https://github.com/artashes1992/tk-rf-rag"><img src="assets/tk-rf-rag.jpg" width="32%" alt="tk-rf-rag: hybrid search over the Russian Labor Code, MCP server, retrieval eval"></a>
+  <a href="https://github.com/artashes1992/mp-review-agent"><img src="assets/mp-review-agent.jpg" width="32%" alt="mp-review-agent: an agent that answers Wildberries and Ozon reviews"></a>
+  <a href="https://github.com/artashes1992/tg-ai-intake"><img src="assets/tg-ai-intake.jpg" width="32%" alt="tg-ai-intake: a Telegram bot that writes requests to Google Sheets"></a>
+</p>
+
 ### [tk-rf-rag](https://github.com/artashes1992/tk-rf-rag) · [live](https://tk-rf-rag.vercel.app)
 
 A question in plain Russian → the right articles of the Russian Labor Code.
