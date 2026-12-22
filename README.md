@@ -1,0 +1,60 @@
+# Artashes — AI developer
+
+I build AI features and web apps end to end, from the idea to a working product: LLM agents, RAG and search, integrations and automation. My main tool is Claude Code. I read every diff myself and check the agent's work with tests and evals.
+
+Remote, UTC+4 (MSK+1).
+
+**Stack:** Python (FastAPI, Pytest) · TypeScript (Node.js, React, Next.js, React Native / Expo) · Claude API, Gemini API, MCP · BM25, embeddings, Qdrant · PostgreSQL, Supabase · Docker, GitHub Actions, Vercel
+
+## AI projects
+
+### [tk-rf-rag](https://github.com/artashes1992/tk-rf-rag) · [live](https://tk-rf-rag.vercel.app)
+
+A question in plain Russian → the right articles of the Russian Labor Code.
+
+- Hybrid search: BM25 + multilingual-e5 embeddings on ONNX Runtime, merged with RRF. Vectors are stored in Qdrant or NumPy.
+- An MCP server with 5 tools (search, article text, three calculators) at `tk-rf-rag.vercel.app/mcp`.
+- A Claude agent cites articles, and the code checks every quote against the article text.
+- A Docker image and docker-compose with Qdrant. CI builds them and smoke-tests search and MCP.
+- A retrieval eval on 128 questions runs in CI. On the 86 questions never used for tuning, the right article is in the top 5 for 92% of questions (BM25 alone: 77%).
+
+### [tg-ai-intake](https://github.com/artashes1992/tg-ai-intake) · [live](https://tg-ai-intake.vercel.app)
+
+A Telegram bot takes requests by text and voice and writes them to Google Sheets.
+
+- Gemini splits a message into fields. The bot asks up to two follow-up questions and shows a card to confirm.
+- A manager changes the status with buttons, and the client gets notifications.
+- If the model is down, the bot switches to a fallback model and still saves the request.
+- TypeScript, Vercel Functions, zod, Google Sheets API.
+- Checked on 95 hand-labeled messages:
+  - request type right in 93;
+  - request fields 124 of 124;
+  - one invented value per 627 empty fields.
+
+### Agent infrastructure on Claude Code (private)
+
+Several Claude Code sessions run around the clock on a dedicated laptop server. They monitor sites and work chats, do routine work in the browser and desktop apps, and write reports.
+
+- Scheduling: cron inside the sessions and Windows Task Scheduler.
+- Reliability: recovery after reboots and limits, a lock file for coordination, hooks that save context.
+- Captchas, money and contracts go only through a human.
+
+## Web, mobile and integrations
+
+- [expim-analytics](https://github.com/artashes1992/expim-analytics) · [live](https://expim-analytics.vercel.app) — management analytics prototype for an Ozon / Wildberries seller (test task).
+  - FIFO cost, profit and margin by product and marketplace.
+  - Every number drills down to the operations behind it.
+  - React, TypeScript, SQL in the browser (sql.js), 13 Vitest tests of the business logic.
+- [bs-crm-erp-merge](https://github.com/artashes1992/bs-crm-erp-merge) — merges clients from a CRM and 1C without duplicates (test task).
+  - Normalizes phones and emails and drops spam.
+  - Detects shared service contacts and joins the rest with union-find.
+- **LikaMetis** (private) — an app for ordering fasteners and building materials (iOS and Android) with a backend and an admin panel.
+  - React Native, Expo, TypeScript, Supabase (PostgreSQL, RLS, Edge Functions), Node.js.
+  - 45 screens, a catalog of 1000+ items, B2B + B2C.
+  - Stock reservation in atomic Postgres functions; Jest, Maestro, Sentry.
+- **FeaturePulse** (private) · [live](https://featurepulse-brown.vercel.app) — a SaaS widget for a changelog and feature voting: Next.js, Supabase, Paddle, Resend, Vercel.
+- [mini-crm-objects](https://github.com/artashes1992/mini-crm-objects) — a mini CRM for objects and tasks: React, TypeScript, Supabase with RLS, statuses and history in the database (test task).
+
+---
+
+**По-русски.** AI-разработчик: агенты на LLM, RAG и поиск по документам, интеграции и автоматизация на Python и TypeScript. Выше — проекты с открытым кодом, у AI-проектов есть проверка качества на размеченных данных. Работаю удалённо, МСК+1.
