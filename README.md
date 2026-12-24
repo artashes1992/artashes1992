@@ -6,6 +6,20 @@ Remote, UTC+4 (MSK+1).
 
 **Stack:** Python (FastAPI, Pytest) · TypeScript (Node.js, React, Next.js, React Native / Expo) · Claude API, Gemini API, MCP · BM25, embeddings, Qdrant · PostgreSQL, Supabase · Docker, GitHub Actions, Vercel
 
+## Open source
+
+<a href="https://github.com/artashes1992/slop-atlas"><img src="assets/slop-atlas.jpg" width="60%" alt="slop-atlas: the browser checker highlights phrases that give away AI-written text"></a>
+
+### [slop-atlas](https://github.com/artashes1992/slop-atlas) · [check your text](https://artashes1992.github.io/slop-atlas/)
+
+Which phrases and punctuation give away AI-written text, in Russian and English. Measured on a corpus, not guessed.
+
+- 500 Russian and 300 English web pages written by people before 2022 (FineWeb-2, FineWeb), against pages that Claude Sonnet 5.5, Gemini 3.5 Flash-Lite, Gemma 4 and Qwen 3.5 wrote for the same titles and length.
+- A phrase is listed only if it is at least 4 times more common on model pages and passes a z-test. Topic words are removed after reading their contexts. 161 Russian and 368 English tells, the top ones with a hint on how to rewrite.
+- AUC 0.92 on held-out titles in both languages, 0.80–0.99 for a model left out of the search. It is not an AI detector: it shows where a text sounds generated.
+- One finding: models use about as many dashes as people, but 95% of their dashes in Russian are «—», against 31% for people.
+- A browser checker, a CLI and Python library, a pre-commit hook and a Claude Code / Codex skill. Python, pytest, GitHub Actions, GitHub Pages.
+
 ## AI projects
 
 <p>
@@ -45,6 +59,7 @@ An agent for Wildberries and Ozon sellers that answers customer reviews.
 - Gemini function calling: the model opens the product card and searches the shop policy (BM25) on its own, decides whether a manager is needed and drafts the reply.
 - Guardrails in code check every reply before it can be posted: no money promises, no contacts, no numbers missing from the review or the tool data. A failed check gets one retry, then the reply is blocked and goes to a manager.
 - WB and Ozon review API clients, tested on mocks; sync is a dry run by default.
+- A second engine on LangGraph and a local-model mode (Qwen 3.5 9B in Ollama). On the same 150 reviews the local model sent 50 of 51 (loop) and 49 of 51 (LangGraph) manager reviews to a manager; no rule-breaking reply reached a buyer in any run.
 - Python, FastAPI, Docker, GitHub Actions.
 - Live run on 150 real reviews, labelled before the first run:
   - all 51 reviews that need a manager were sent to one;
